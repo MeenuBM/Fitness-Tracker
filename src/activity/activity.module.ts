@@ -1,0 +1,13 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Activity } from './activity.entity';
+import { User } from '../users/user.entity';
+import { ActivityService } from './activity.service';
+import { ActivityController } from './activity.controller';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Activity, User])],
+  providers: [ActivityService],
+  controllers: [ActivityController],
+})
+export class ActivityModule {}
